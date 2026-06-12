@@ -1,0 +1,128 @@
+ERROR - 2026-06-12 00:21:59 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'smarttransport_...', 3307, '', 0)
+#1 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Model.php(255): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Models\TicketModel.php(18): CodeIgniter\BaseModel->findAll()
+#7 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Controllers\TicketController.php(51): App\Models\TicketModel->getByPassenger(1)
+#8 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(974): App\Controllers\TicketController->index()
+#9 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TicketController))
+#10 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#12 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\rewrite.php(44): require_once('C:\\Users\\TUF GA...')
+#15 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Model.php(255): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+#5 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Models\TicketModel.php(18): CodeIgniter\BaseModel->findAll()
+#6 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Controllers\TicketController.php(51): App\Models\TicketModel->getByPassenger(1)
+#7 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(974): App\Controllers\TicketController->index()
+#8 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TicketController))
+#9 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\rewrite.php(44): require_once('C:\\Users\\TUF GA...')
+#14 {main}
+CRITICAL - 2026-06-12 00:21:59 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: api/tickets]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `passenger_tickets`
+WHERE `passenger_id` = :passenger_id:
+ORDER BY `created_at` DESC', [...], false)
+ 3 SYSTEMPATH\Model.php(255): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 5 APPPATH\Models\TicketModel.php(18): CodeIgniter\BaseModel->findAll()
+ 6 APPPATH\Controllers\TicketController.php(51): App\Models\TicketModel->getByPassenger(1)
+ 7 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\TicketController->index()
+ 8 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TicketController))
+ 9 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\TUF GAMING A16\\Passenger_Stop_CI\\php-passenger\\public\\index.php')
+ERROR - 2026-06-12 00:22:05 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\MySQLi\Connection.php:201
+Stack trace:
+#0 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\MySQLi\Connection.php(201): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'smarttransport_...', 3307, '', 0)
+#1 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#3 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Model.php(255): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Models\TicketModel.php(18): CodeIgniter\BaseModel->findAll()
+#7 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Controllers\TicketController.php(51): App\Models\TicketModel->getByPassenger(1)
+#8 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(974): App\Controllers\TicketController->index()
+#9 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TicketController))
+#10 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#12 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\rewrite.php(44): require_once('C:\\Users\\TUF GA...')
+#15 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\MySQLi\Connection.php:231
+Stack trace:
+#0 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(555): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+#2 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Model.php(255): CodeIgniter\Database\BaseBuilder->get()
+#4 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+#5 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Models\TicketModel.php(18): CodeIgniter\BaseModel->findAll()
+#6 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\app\Controllers\TicketController.php(51): App\Models\TicketModel->getByPassenger(1)
+#7 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(974): App\Controllers\TicketController->index()
+#8 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TicketController))
+#9 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 C:\Users\TUF GAMING A16\Passenger_Stop_CI\php-passenger\system\rewrite.php(44): require_once('C:\\Users\\TUF GA...')
+#14 {main}
+CRITICAL - 2026-06-12 00:22:05 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: GET, Route: api/tickets]
+in SYSTEMPATH\Database\BaseConnection.php on line 606.
+ 1 SYSTEMPATH\Database\BaseConnection.php(795): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1647): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `passenger_tickets`
+WHERE `passenger_id` = :passenger_id:
+ORDER BY `created_at` DESC', [...], false)
+ 3 SYSTEMPATH\Model.php(255): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 5 APPPATH\Models\TicketModel.php(18): CodeIgniter\BaseModel->findAll()
+ 6 APPPATH\Controllers\TicketController.php(51): App\Models\TicketModel->getByPassenger(1)
+ 7 SYSTEMPATH\CodeIgniter.php(974): App\Controllers\TicketController->index()
+ 8 SYSTEMPATH\CodeIgniter.php(520): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TicketController))
+ 9 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\TUF GAMING A16\\Passenger_Stop_CI\\php-passenger\\public\\index.php')
+CRITICAL - 2026-06-12 01:55:03 --> Error: Class "App\Controllers\BaseController" not found
+[Method: GET, Route: health]
+in APPPATH\Controllers\HealthController.php on line 5.
+ 1 SYSTEMPATH\Autoloader\Autoloader.php(340): include_once()
+ 2 SYSTEMPATH\Autoloader\Autoloader.php(320): CodeIgniter\Autoloader\Autoloader->includeFile('C:\\Users\\TUF GAMING A16\\Passenger_Stop_CI\\php-passenger\\app\\Controllers\\HealthController.php')
+ 3 SYSTEMPATH\Autoloader\Autoloader.php(296): CodeIgniter\Autoloader\Autoloader->loadInNamespace('App\\Controllers\\HealthController')
+ 4 [internal function]: CodeIgniter\Autoloader\Autoloader->loadClass('App\\Controllers\\HealthController')
+ 5 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\HealthController')
+ 6 SYSTEMPATH\Router\Router.php(228): CodeIgniter\Router\Router->processRouteAttributes()
+ 7 SYSTEMPATH\CodeIgniter.php(852): CodeIgniter\Router\Router->handle('health')
+ 8 SYSTEMPATH\CodeIgniter.php(464): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 9 SYSTEMPATH\CodeIgniter.php(363): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\TUF GAMING A16\\Passenger_Stop_CI\\php-passenger\\public\\index.php')
